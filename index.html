@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>حقوق زيون علي </title>
+    <style>
+        :root {
+            --main-color: #c58dff;
+            --bg-dark: #0d0111;
+            --card-bg: #1e142e;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+
+        #snow-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            width: 92%;
+            max-width: 360px;
+            padding: 25px 20px;
+            border-radius: 35px;
+            border: 1px solid #332644;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .title { color: #fff; font-size: 1.2rem; font-weight: bold; }
+        .color-toggle { font-size: 1.4rem; cursor: pointer; background: none; border: none; }
+
+        label { display: block; text-align: right; color: #b5b5b5; font-size: 0.85rem; margin: 10px 5px 5px 0; }
+
+        input, textarea {
+            width: 100%;
+            background-color: #0c0816;
+            border: 1px solid #332644;
+            border-radius: 12px;
+            color: white;
+            padding: 12px;
+            box-sizing: border-box;
+            outline: none;
+            text-align: right;
+        }
+
+        input:focus, textarea:focus { border-color: var(--main-color); }
+
+        .btn-send {
+            background-color: var(--main-color);
+            color: #1e142e;
+            width: 100%;
+            padding: 16px;
+            border-radius: 18px;
+            font-weight: bold;
+            border: none;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .btn-reset {
+            background-color: #2d243a;
+            color: #ccc;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .counter { text-align: center; margin-top: 20px; font-size: 0.9rem; color: #fff; }
+        .badge { background-color: red; padding: 2px 12px; border-radius: 10px; font-weight: bold; margin-right: 5px; }
+
+        .dev-footer {
+            margin-top: 25px;
+            border-top: 1px solid #332644;
+            padding-top: 15px;
+            text-align: center;
+        }
+
+        .dev-link { color: #fff; text-decoration: none; font-size: 0.95rem; }
+
+        .snowflake {
+            position: absolute;
+            color: var(--main-color);
+            opacity: 0.6;
+            pointer-events: none;
+            top: -20px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div id="snow-container"></div>
+
+<div class="card">
+    <div class="header">
+        <div class="title">حقوق الفيستا VST</div>
+        <button class="color-toggle" onclick="changeTheme()">🎨</button>
+    </div>
+
+    <label>بريد الدعم</label>
+    <input type="text" id="emails" value="stopCA@telegram.org, abuse@telegram.org">
+
+    <label>الموضوع</label>
+    <input type="text" id="subject" value="Violation of Telegram policy">
+
+    <label>نص البلاغ</label>
+    <textarea id="body" rows="5" placeholder="اكتب النص هنا . . ."></textarea>
+
+    <button class="btn-send" onclick="sendReport()">إرسال البلاغ</button>
+    
+    <button class="btn-reset" onclick="resetCounter()">تصفير العداد ❄</button>
+
+    <div class="counter">
+        <span class="badge" id="count">0</span> :عدد البلاغات المرسلة
+    </div>
+
+    <div class="dev-footer">
+        <a href="https://t.me/zzzyzzzz" class="dev-link">المطور @zzzyzzzz</a>
+    </div>
+</div>
+
+<script>
+    const colors = ['#c58dff', '#58cc02', '#ff4b4b', '#4bcffa', '#ffffff'];
+    let colorIndex = 0;
+
+    function changeTheme() {
+        colorIndex = (colorIndex + 1) % colors.length;
+        document.documentElement.style.setProperty('--main-color', colors[colorIndex]);
+    }
+
+    function createSnowflake() {
+        const container = document.getElementById('snow-container');
+        if(!container) return;
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.innerHTML = '❄';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.animationDuration = (Math.random() * 4 + 6) + 's'; 
+        flake.style.fontSize = Math.random() * 12 + 8 + 'px';
+        container.appendChild(flake);
+        setTimeout(() => flake.remove(), 10000);
+    }
+    
+    setInterval(createSnowflake, 450); 
+
+    function sendReport() {
+        const emails = document.getElementById('emails').value;
+        const subject = document.getElementById('subject').value;
+        const bodyText = document.getElementById('body').value;
+
+        window.location.href = `mailto:${emails}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+        
+        let count = parseInt(document.getElementById('count').innerText);
+        document.getElementById('count').innerText = count + 1;
+    }
+
+    function resetCounter() {
+        document.getElementById('count').innerText = '0';
+    }
+</script>
+
+</body>
+</html>
